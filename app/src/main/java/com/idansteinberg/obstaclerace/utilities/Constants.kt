@@ -19,6 +19,7 @@ object Constants {
         const val DELAY_SENSOR: Long = 450L
         const val DELAY_SENSOR_FAST: Long = 250L
         const val DELAY_SENSOR_SLOW: Long = 700L
+        const val GAME_OVER_DELAY: Long = 1000L
     }
 
     object Sensors {

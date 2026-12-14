@@ -5,9 +5,9 @@ import kotlin.random.Random
 
 /**
  * Game logic only - no Android UI code here.
- * The road is a matrix of [rows] x [lanes]. Every tick the road moves one row down.
- * What leaves the last row reaches the car row: a rock in the car's lane is a crash,
- * a coin in the car's lane is collected.
+ * The road is a matrix of [rows] x [lanes] plus one more row at the bottom - the car row.
+ * Every tick the road moves one row down. A rock that moves into the car's cell hits the car,
+ * a coin that moves into the car's cell is collected. Moving the car into a rock or a coin works the same way.
  */
 class GameManager(
     private val rows: Int = Constants.GameLogic.ROWS,
@@ -23,7 +23,9 @@ class GameManager(
         val gameOver: Boolean = false
     )
 
-    private val road: Array<Array<Cell>> = Array(rows) { Array(lanes) { Cell.EMPTY } }
+    private val carRow: Int = rows
+
+    private val road: Array<Array<Cell>> = Array(rows + 1) { Array(lanes) { Cell.EMPTY } }
 
     private var ticksSinceRock: Int = 0
 
@@ -40,42 +42,57 @@ class GameManager(
     var coins: Int = 0
         private set
 
+    /** The car was hit on this tick - the UI shows the crash until the next tick */
+    var isCrashing: Boolean = false
+        private set
+
     val isGameOver: Boolean
         get() = lives <= 0
 
     val score: Int
         get() = distance + coins * Constants.GameLogic.COIN_POINTS
 
+    /** [row] can be 0..rows, the last row is the car row */
     fun cellAt(row: Int, lane: Int): Cell = road[row][lane]
 
-    fun moveLeft() {
-        if (!isGameOver && carLane > 0)
-            carLane--
+    fun moveLeft(): TickResult {
+        if (isGameOver || carLane == 0)
+            return TickResult()
+        carLane--
+        return checkCarCell()
     }
 
-    fun moveRight() {
-        if (!isGameOver && carLane < lanes - 1)
-            carLane++
+    fun moveRight(): TickResult {
+        if (isGameOver || carLane == lanes - 1)
+            return TickResult()
+        carLane++
+        return checkCarCell()
     }
 
     fun tick(): TickResult {
         if (isGameOver)
             return TickResult(gameOver = true)
+        isCrashing = false
 
-        // what is in the last row is about to reach the car row:
-        val arriving = road[rows - 1][carLane]
-
-        // move the road one row down:
-        for (row in rows - 1 downTo 1)
+        // move the road one row down (the car row drops off the road):
+        for (row in carRow downTo 1)
             road[row - 1].copyInto(road[row])
         road[0].fill(Cell.EMPTY)
 
         distance++
         spawnRow()
 
-        return when (arriving) {
+        return checkCarCell()
+    }
+
+    /** What is in the car's cell right now - a rock is a crash, a coin is collected. */
+    private fun checkCarCell(): TickResult {
+        val cell = road[carRow][carLane]
+        road[carRow][carLane] = Cell.EMPTY
+        return when (cell) {
             Cell.ROCK -> {
                 lives--
+                isCrashing = true
                 TickResult(crashed = true, gameOver = isGameOver)
             }
 
@@ -116,10 +133,10 @@ class GameManager(
         get() = road.flatMap { row -> row.map { it.ordinal } }.toIntArray()
 
     fun restore(roadState: IntArray, carLane: Int, lives: Int, distance: Int, coins: Int) {
-        if (roadState.size != rows * lanes)
+        if (roadState.size != (rows + 1) * lanes)
             return // board size has changed, keep new game data
         val cells = Cell.entries
-        for (row in 0 until rows)
+        for (row in 0..carRow)
             for (lane in 0 until lanes)
                 road[row][lane] = cells.getOrElse(roadState[row * lanes + lane]) { Cell.EMPTY }
         this.carLane = carLane.coerceIn(0, lanes - 1)

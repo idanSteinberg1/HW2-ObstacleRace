@@ -245,16 +245,21 @@ class GameActivity : AppCompatActivity() {
     }
 
     private fun moveCar(left: Boolean) {
-        if (left)
-            gameManager.moveLeft()
-        else
-            gameManager.moveRight()
-        refreshUI()
+        if (gameManager.isGameOver)
+            return
+        val result =
+            if (left)
+                gameManager.moveLeft()
+            else
+                gameManager.moveRight()
+        handleResult(result)
     }
 
     private fun gameTick() {
-        val result = gameManager.tick()
+        handleResult(gameManager.tick())
+    }
 
+    private fun handleResult(result: GameManager.TickResult) {
         if (result.coinCollected) {
             SignalManager.getInstance().playSound(R.raw.coin)
         }
@@ -293,8 +298,11 @@ class GameActivity : AppCompatActivity() {
             else getString(R.string.game_over, gameManager.score)
         SignalManager.getInstance().toast(message, SignalManager.ToastLength.LONG)
 
-        startActivity(Intent(this, LeaderBoardActivity::class.java))
-        finish()
+        // let the player see the crash for a moment, then show the high scores:
+        handler.postDelayed({
+            startActivity(Intent(this, LeaderBoardActivity::class.java))
+            finish()
+        }, Constants.Timer.GAME_OVER_DELAY)
     }
 
     private fun currentDelay(): Long =
@@ -324,27 +332,17 @@ class GameActivity : AppCompatActivity() {
         // road:
         for (row in 0 until Constants.GameLogic.ROWS) {
             for (lane in 0 until Constants.GameLogic.LANES) {
-                val cellView = game_IMG_cells[row][lane]
-                when (gameManager.cellAt(row, lane)) {
-                    GameManager.Cell.EMPTY -> cellView.visibility = View.INVISIBLE
-                    GameManager.Cell.ROCK -> {
-                        cellView.setImageResource(R.drawable.ic_rock)
-                        cellView.visibility = View.VISIBLE
-                    }
-
-                    GameManager.Cell.COIN -> {
-                        cellView.setImageResource(R.drawable.ic_coin)
-                        cellView.visibility = View.VISIBLE
-                    }
-                }
+                showCell(game_IMG_cells[row][lane], gameManager.cellAt(row, lane))
             }
         }
-        // car:
-        game_IMG_cars.forEachIndexed { lane, car ->
-            car.visibility = if (lane == gameManager.carLane)
-                View.VISIBLE
-            else
-                View.INVISIBLE
+        // car row - the car, a crash, or a rock / coin passing next to the car:
+        game_IMG_cars.forEachIndexed { lane, cellView ->
+            if (lane == gameManager.carLane) {
+                cellView.setImageResource(if (gameManager.isCrashing) R.drawable.ic_boom else R.drawable.ic_car)
+                cellView.visibility = View.VISIBLE
+            } else {
+                showCell(cellView, gameManager.cellAt(Constants.GameLogic.ROWS, lane))
+            }
         }
         // hearts:
         game_IMG_hearts.forEachIndexed { index, heart ->
@@ -356,6 +354,21 @@ class GameActivity : AppCompatActivity() {
         // odometer + coins:
         game_LBL_odometer.text = getString(R.string.odometer, gameManager.distance)
         game_LBL_coins.text = getString(R.string.coins, gameManager.coins)
+    }
+
+    private fun showCell(cellView: AppCompatImageView, cell: GameManager.Cell) {
+        when (cell) {
+            GameManager.Cell.EMPTY -> cellView.visibility = View.INVISIBLE
+            GameManager.Cell.ROCK -> {
+                cellView.setImageResource(R.drawable.ic_rock)
+                cellView.visibility = View.VISIBLE
+            }
+
+            GameManager.Cell.COIN -> {
+                cellView.setImageResource(R.drawable.ic_coin)
+                cellView.visibility = View.VISIBLE
+            }
+        }
     }
 
     private fun startTicking() {
