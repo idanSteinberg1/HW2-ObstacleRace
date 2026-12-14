@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:gravity="center"
+    android:layoutDirection="ltr"
+    android:orientation="vertical"
+    tools:context=".MenuActivity">
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/menu_IMG_logo"
+        android:layout_width="@dimen/menu_logo_size"
+        android:layout_height="@dimen/menu_logo_size"
+        app:srcCompat="@mipmap/ic_launcher" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/menu_LBL_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/default_margin"
+        android:text="@string/app_name"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/title_text_size"
+        android:textStyle="bold" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/menu_LBL_choose"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/default_margin"
+        android:layout_marginBottom="@dimen/large_margin"
+        android:text="@string/choose_mode"
+        android:textColor="@color/text_secondary"
+        android:textSize="@dimen/subtitle_text_size" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/menu_BTN_slow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginVertical="@dimen/button_margin"
+        android:backgroundTint="@color/button"
+        android:text="@string/menu_slow"
+        app:icon="@drawable/ic_arrow_right" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/menu_BTN_fast"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginVertical="@dimen/button_margin"
+        android:backgroundTint="@color/button"
+        android:text="@string/menu_fast"
+        app:icon="@drawable/ic_fast" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/menu_BTN_sensor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginVertical="@dimen/button_margin"
+        android:backgroundTint="@color/button"
+        android:text="@string/menu_sensor"
+        app:icon="@drawable/ic_tilt" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/menu_BTN_high_scores"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginTop="@dimen/large_margin"
+        android:text="@string/menu_high_scores"
+        app:icon="@drawable/ic_trophy" />
+
+</androidx.appcompat.widget.LinearLayoutCompat>

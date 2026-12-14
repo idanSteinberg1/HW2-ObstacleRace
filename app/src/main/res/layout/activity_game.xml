@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:layoutDirection="ltr"
+    tools:context=".GameActivity">
+
+    <RelativeLayout
+        android:id="@+id/game_LAY_top"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:padding="@dimen/default_margin">
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/game_LL_stats"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:orientation="vertical">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/game_LBL_odometer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/stats_text_size"
+                android:textStyle="bold"
+                tools:text="🏁 120 m" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/game_LBL_coins"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/stats_text_size"
+                android:textStyle="bold"
+                tools:text="🪙 3" />
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/game_LL_hearts"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/game_IMG_heart0"
+                android:layout_width="@dimen/heart_dimens"
+                android:layout_height="@dimen/heart_dimens"
+                app:srcCompat="@drawable/heart" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/game_IMG_heart1"
+                android:layout_width="@dimen/heart_dimens"
+                android:layout_height="@dimen/heart_dimens"
+                android:layout_marginHorizontal="@dimen/small_margin"
+                app:srcCompat="@drawable/heart" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/game_IMG_heart2"
+                android:layout_width="@dimen/heart_dimens"
+                android:layout_height="@dimen/heart_dimens"
+                app:srcCompat="@drawable/heart" />
+        </androidx.appcompat.widget.LinearLayoutCompat>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/game_LAY_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:minHeight="@dimen/bottom_bar_min_height">
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/game_FAB_left"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_margin="@dimen/fab_margin"
+            android:backgroundTint="@color/button"
+            android:contentDescription="@string/move_left"
+            app:srcCompat="@drawable/ic_arrow_left"
+            app:tint="@color/white" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/game_LBL_mode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:gravity="center"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/mode_text_size"
+            tools:text="Tilt to move" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/game_FAB_right"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_margin="@dimen/fab_margin"
+            android:backgroundTint="@color/button"
+            android:contentDescription="@string/move_right"
+            app:srcCompat="@drawable/ic_arrow_right"
+            app:tint="@color/white" />
+    </RelativeLayout>
+
+    <!-- Road: the 5 lanes are built in code as columns of ImageViews -->
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:id="@+id/game_LL_road"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/game_LAY_bottom"
+        android:layout_below="@id/game_LAY_top"
+        android:layout_marginHorizontal="@dimen/road_margin"
+        android:background="@color/road"
+        android:orientation="horizontal" />
+
+</RelativeLayout>
