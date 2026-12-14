@@ -4,9 +4,9 @@
 
     <!-- Menu -->
     <string name="choose_mode">בחר איך לנהוג</string>
-    <string name="menu_slow">כפתורים – איטי</string>
-    <string name="menu_fast">כפתורים – מהיר</string>
-    <string name="menu_sensor">חיישן – הטיית הטלפון</string>
+    <string name="menu_slow">כפתורים - איטי</string>
+    <string name="menu_fast">כפתורים - מהיר</string>
+    <string name="menu_sensor">חיישן - הטיית הטלפון</string>
     <string name="menu_high_scores">טבלת שיאים</string>
     <string name="location_denied">בלי מיקום, השיאים לא יוצגו על המפה</string>
 
@@ -21,17 +21,17 @@
     <string name="no_sensor">אין למכשיר חיישן תאוצה</string>
     <string name="crash">💥 התנגשות! איבדת חיים</string>
     <string name="game_over">המשחק נגמר! ניקוד: %1$d</string>
-    <string name="game_over_new_record">המשחק נגמר! ניקוד: %1$d – מקום %2$d בטבלת השיאים!</string>
+    <string name="game_over_new_record">המשחק נגמר! ניקוד: %1$d - מקום %2$d בטבלת השיאים!</string>
     <string name="move_left">זוז שמאלה</string>
     <string name="move_right">זוז ימינה</string>
 
     <!-- High scores -->
     <string name="high_scores_title">🏆 10 השיאים</string>
     <string name="back_to_menu">תפריט</string>
-    <string name="no_scores_yet">אין עדיין שיאים – שחק משחק!</string>
+    <string name="no_scores_yet">אין עדיין שיאים - שחק משחק!</string>
     <string name="rank">#%1$d</string>
     <string name="score_details">🏁 %1$d מ\' · 🪙 %2$d · %3$s</string>
     <string name="location_pin">📍</string>
     <string name="no_location_for_score">לא נשמר מיקום לשיא הזה</string>
-    <string name="marker_title">#%1$d – %2$d נקודות</string>
+    <string name="marker_title">#%1$d - %2$d נקודות</string>
 </resources>

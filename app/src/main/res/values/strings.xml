@@ -3,9 +3,9 @@
 
     <!-- Menu -->
     <string name="choose_mode">Choose how to drive</string>
-    <string name="menu_slow">Buttons – Slow</string>
-    <string name="menu_fast">Buttons – Fast</string>
-    <string name="menu_sensor">Sensor – Tilt the phone</string>
+    <string name="menu_slow">Buttons - Slow</string>
+    <string name="menu_fast">Buttons - Fast</string>
+    <string name="menu_sensor">Sensor - Tilt the phone</string>
     <string name="menu_high_scores">High Scores</string>
     <string name="location_denied">Without location, high scores will not be shown on the map</string>
 
@@ -20,17 +20,17 @@
     <string name="no_sensor">This device has no accelerometer</string>
     <string name="crash">💥 Crash! You lost a life</string>
     <string name="game_over">Game Over! Score: %1$d</string>
-    <string name="game_over_new_record">Game Over! Score: %1$d – #%2$d in the high scores!</string>
+    <string name="game_over_new_record">Game Over! Score: %1$d - #%2$d in the high scores!</string>
     <string name="move_left">Move left</string>
     <string name="move_right">Move right</string>
 
     <!-- High scores -->
     <string name="high_scores_title">🏆 Top 10</string>
     <string name="back_to_menu">Menu</string>
-    <string name="no_scores_yet">No scores yet – play a game!</string>
+    <string name="no_scores_yet">No scores yet - play a game!</string>
     <string name="rank">#%1$d</string>
     <string name="score_details">🏁 %1$d m · 🪙 %2$d · %3$s</string>
     <string name="location_pin">📍</string>
     <string name="no_location_for_score">No location was saved for this score</string>
-    <string name="marker_title">#%1$d – %2$d points</string>
+    <string name="marker_title">#%1$d - %2$d points</string>
 </resources>
